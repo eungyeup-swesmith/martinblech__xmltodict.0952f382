@@ -160,7 +160,7 @@ class _DictSAXHandler:
         try:
             value = item[key]
             if isinstance(value, list):
-                value.append(data)
+                value.insert(0, data)
             else:
                 item[key] = [value, data]
         except KeyError:
