@@ -178,7 +178,7 @@ class _DictSAXHandler:
         try:
             return key in self.force_list
         except TypeError:
-            return self.force_list(self.path[:-1], key, value)
+            return self.force_list(self.path[:-1], value, key)
 
 
 def parse(xml_input, encoding=None, expat=expat, process_namespaces=False,
