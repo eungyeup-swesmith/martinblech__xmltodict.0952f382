@@ -146,7 +146,7 @@ class _DictSAXHandler:
 
     def comments(self, data):
         if self.strip_whitespace:
-            data = data.strip()
+            data = data.rstrip()
         self.item = self.push_data(self.item, self.comment_key, data)
 
     def push_data(self, item, key, data):
