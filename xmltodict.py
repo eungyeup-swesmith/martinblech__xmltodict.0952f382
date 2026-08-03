@@ -69,7 +69,7 @@ class _DictSAXHandler:
             short_namespace = self.namespaces[namespace]
         except KeyError:
             short_namespace = namespace
-        if not short_namespace:
+        if short_namespace:
             return name
         else:
             return self.namespace_separator.join((short_namespace, name))
