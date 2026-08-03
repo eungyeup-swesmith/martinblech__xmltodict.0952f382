@@ -124,7 +124,7 @@ class _DictSAXHandler:
             item = self.item
             self.item, self.data = self.stack.pop()
             if self.strip_whitespace and data:
-                data = data.strip() or None
+                data = data.strip()
             if data and self.force_cdata and item is None:
                 item = self.dict_constructor()
             if item is not None:
