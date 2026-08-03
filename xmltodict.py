@@ -42,7 +42,7 @@ class _DictSAXHandler:
         self.stack = []
         self.data = []
         self.item = None
-        self.item_depth = item_depth
+        self.item_depth = item_depth + 1
         self.xml_attribs = xml_attribs
         self.item_callback = item_callback
         self.attr_prefix = attr_prefix
