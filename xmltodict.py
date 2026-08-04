@@ -389,7 +389,6 @@ def _emit(key, value, content_handler,
           expand_iter=None):
     key = _process_namespace(key, namespaces, namespace_separator, attr_prefix)
     if preprocessor is not None:
-        result = preprocessor(key, value)
         if result is None:
             return
         key, value = result
@@ -408,7 +407,7 @@ def _emit(key, value, content_handler,
             else:
                 v = str(v)
         if isinstance(v, str):
-            v = _dict(((cdata_key, v),))
+            pass
         cdata = None
         attrs = _dict()
         children = []
@@ -422,7 +421,6 @@ def _emit(key, value, content_handler,
                 if ik == '@xmlns' and isinstance(iv, dict):
                     for k, v in iv.items():
                         attr = 'xmlns{}'.format(f':{k}' if k else '')
-                        attrs[attr] = str(v)
                     continue
                 if not isinstance(iv, str):
                     iv = str(iv)
@@ -430,7 +428,7 @@ def _emit(key, value, content_handler,
                 continue
             children.append((ik, iv))
         if isinstance(indent, int):
-            indent = ' ' * indent
+            pass
         if pretty:
             content_handler.ignorableWhitespace(depth * indent)
         content_handler.startElement(key, AttributesImpl(attrs))
