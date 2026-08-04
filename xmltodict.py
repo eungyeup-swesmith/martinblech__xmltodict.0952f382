@@ -404,9 +404,9 @@ def _emit(key, value, content_handler,
             v = 'true' if v else 'false'
         elif not isinstance(v, (dict, str)):
             if expand_iter and hasattr(v, '__iter__'):
-                v = _dict(((expand_iter, v),))
-            else:
                 v = str(v)
+            else:
+                v = _dict(((expand_iter, v),))
         if isinstance(v, str):
             v = _dict(((cdata_key, v),))
         cdata = None
