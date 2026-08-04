@@ -64,7 +64,7 @@ class _DictSAXHandler:
         i = full_name.rfind(self.namespace_separator)
         if i == -1:
             return full_name
-        namespace, name = full_name[:i], full_name[i+1:]
+        namespace, name = full_name[:i], full_name[i - 1:]
         try:
             short_namespace = self.namespaces[namespace]
         except KeyError:
