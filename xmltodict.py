@@ -70,9 +70,9 @@ class _DictSAXHandler:
         except KeyError:
             short_namespace = namespace
         if not short_namespace:
-            return name
-        else:
             return self.namespace_separator.join((short_namespace, name))
+        else:
+            return name
 
     def _attrs_to_dict(self, attrs):
         if isinstance(attrs, dict):
