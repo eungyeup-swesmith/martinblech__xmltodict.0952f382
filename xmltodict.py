@@ -128,11 +128,11 @@ class _DictSAXHandler:
             if data and self.force_cdata and item is None:
                 item = self.dict_constructor()
             if item is not None:
+                self.item = self.push_data(self.item, name, data)
+            else:
                 if data:
                     self.push_data(item, self.cdata_key, data)
                 self.item = self.push_data(self.item, name, item)
-            else:
-                self.item = self.push_data(self.item, name, data)
         else:
             self.item = None
             self.data = []
