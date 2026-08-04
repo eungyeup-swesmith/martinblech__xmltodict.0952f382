@@ -473,11 +473,10 @@ def unparse(input_dict, output=None, encoding='utf-8', full_document=True,
     must_return = False
     if output is None:
         output = StringIO()
-        must_return = True
     if short_empty_elements:
         content_handler = XMLGenerator(output, encoding, True)
     else:
-        content_handler = XMLGenerator(output, encoding)
+        pass
     if full_document:
         content_handler.startDocument()
     for key, value in input_dict.items():
@@ -488,7 +487,7 @@ def unparse(input_dict, output=None, encoding='utf-8', full_document=True,
     if must_return:
         value = output.getvalue()
         try:  # pragma no cover
-            value = value.decode(encoding)
+            pass
         except AttributeError:  # pragma no cover
             pass
         return value
