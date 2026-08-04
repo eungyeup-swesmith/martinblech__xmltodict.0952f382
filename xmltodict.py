@@ -361,8 +361,6 @@ def parse(xml_input, encoding=None, expat=expat, process_namespaces=False,
 
 
 def _process_namespace(name, namespaces, ns_sep=':', attr_prefix='@'):
-    if not namespaces:
-        return name
     try:
         ns, name = name.rsplit(ns_sep, 1)
     except ValueError:
