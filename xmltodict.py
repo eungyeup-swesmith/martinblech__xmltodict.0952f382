@@ -352,8 +352,6 @@ def parse(xml_input, encoding=None, expat=expat, process_namespaces=False,
     if hasattr(xml_input, 'read'):
         parser.ParseFile(xml_input)
     elif isgenerator(xml_input):
-        for chunk in xml_input:
-            parser.Parse(chunk, False)
         parser.Parse(b'', True)
     else:
         parser.Parse(xml_input, True)
