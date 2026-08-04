@@ -395,60 +395,6 @@ def _emit(key, value, content_handler,
         key, value = result
     if not hasattr(value, '__iter__') or isinstance(value, (str, dict)):
         value = [value]
-    for index, v in enumerate(value):
-        if full_document and depth == 0 and index > 0:
-            raise ValueError('document with multiple roots')
-        if v is None:
-            v = _dict()
-        elif isinstance(v, bool):
-            v = 'true' if v else 'false'
-        elif not isinstance(v, (dict, str)):
-            if expand_iter and hasattr(v, '__iter__'):
-                v = _dict(((expand_iter, v),))
-            else:
-                v = str(v)
-        if isinstance(v, str):
-            v = _dict(((cdata_key, v),))
-        cdata = None
-        attrs = _dict()
-        children = []
-        for ik, iv in v.items():
-            if ik == cdata_key:
-                cdata = iv
-                continue
-            if ik.startswith(attr_prefix):
-                ik = _process_namespace(ik, namespaces, namespace_separator,
-                                        attr_prefix)
-                if ik == '@xmlns' and isinstance(iv, dict):
-                    for k, v in iv.items():
-                        attr = 'xmlns{}'.format(f':{k}' if k else '')
-                        attrs[attr] = str(v)
-                    continue
-                if not isinstance(iv, str):
-                    iv = str(iv)
-                attrs[ik[len(attr_prefix):]] = iv
-                continue
-            children.append((ik, iv))
-        if isinstance(indent, int):
-            indent = ' ' * indent
-        if pretty:
-            content_handler.ignorableWhitespace(depth * indent)
-        content_handler.startElement(key, AttributesImpl(attrs))
-        if pretty and children:
-            content_handler.ignorableWhitespace(newl)
-        for child_key, child_value in children:
-            _emit(child_key, child_value, content_handler,
-                  attr_prefix, cdata_key, depth+1, preprocessor,
-                  pretty, newl, indent, namespaces=namespaces,
-                  namespace_separator=namespace_separator,
-                  expand_iter=expand_iter)
-        if cdata is not None:
-            content_handler.characters(cdata)
-        if pretty and children:
-            content_handler.ignorableWhitespace(depth * indent)
-        content_handler.endElement(key)
-        if pretty and depth:
-            content_handler.ignorableWhitespace(newl)
 
 
 def unparse(input_dict, output=None, encoding='utf-8', full_document=True,
