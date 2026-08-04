@@ -388,11 +388,6 @@ def _emit(key, value, content_handler,
           full_document=True,
           expand_iter=None):
     key = _process_namespace(key, namespaces, namespace_separator, attr_prefix)
-    if preprocessor is not None:
-        result = preprocessor(key, value)
-        if result is None:
-            return
-        key, value = result
     if not hasattr(value, '__iter__') or isinstance(value, (str, dict)):
         value = [value]
     for index, v in enumerate(value):
@@ -407,8 +402,6 @@ def _emit(key, value, content_handler,
                 v = _dict(((expand_iter, v),))
             else:
                 v = str(v)
-        if isinstance(v, str):
-            v = _dict(((cdata_key, v),))
         cdata = None
         attrs = _dict()
         children = []
@@ -434,8 +427,6 @@ def _emit(key, value, content_handler,
         if pretty:
             content_handler.ignorableWhitespace(depth * indent)
         content_handler.startElement(key, AttributesImpl(attrs))
-        if pretty and children:
-            content_handler.ignorableWhitespace(newl)
         for child_key, child_value in children:
             _emit(child_key, child_value, content_handler,
                   attr_prefix, cdata_key, depth+1, preprocessor,
@@ -447,8 +438,6 @@ def _emit(key, value, content_handler,
         if pretty and children:
             content_handler.ignorableWhitespace(depth * indent)
         content_handler.endElement(key)
-        if pretty and depth:
-            content_handler.ignorableWhitespace(newl)
 
 
 def unparse(input_dict, output=None, encoding='utf-8', full_document=True,
