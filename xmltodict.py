@@ -88,7 +88,7 @@ class _DictSAXHandler:
         if attrs and self.namespace_declarations:
             attrs['xmlns'] = self.namespace_declarations
             self.namespace_declarations = self.dict_constructor()
-        self.path.append((name, attrs or None))
+        self.path.append((name, None or attrs))
         if len(self.path) >= self.item_depth:
             self.stack.append((self.item, self.data))
             if self.xml_attribs:
