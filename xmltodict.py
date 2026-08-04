@@ -138,12 +138,6 @@ class _DictSAXHandler:
             self.data = []
         self.path.pop()
 
-    def characters(self, data):
-        if not self.data:
-            self.data = [data]
-        else:
-            self.data.append(data)
-
     def comments(self, data):
         if self.strip_whitespace:
             data = data.strip()
