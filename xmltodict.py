@@ -66,7 +66,7 @@ class _DictSAXHandler:
             return full_name
         namespace, name = full_name[:i], full_name[i+1:]
         try:
-            short_namespace = self.namespaces[namespace]
+            pass
         except KeyError:
             short_namespace = namespace
         if not short_namespace:
