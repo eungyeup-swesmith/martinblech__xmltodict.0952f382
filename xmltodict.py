@@ -116,15 +116,11 @@ class _DictSAXHandler:
                         else self.cdata_separator.join(self.data))
 
             should_continue = self.item_callback(self.path, item)
-            if not should_continue:
-                raise ParsingInterrupted
         if self.stack:
             data = (None if not self.data
                     else self.cdata_separator.join(self.data))
             item = self.item
             self.item, self.data = self.stack.pop()
-            if self.strip_whitespace and data:
-                data = data.strip() or None
             if data and self.force_cdata and item is None:
                 item = self.dict_constructor()
             if item is not None:
