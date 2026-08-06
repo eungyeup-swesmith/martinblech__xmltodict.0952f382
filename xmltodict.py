@@ -119,6 +119,9 @@ class _DictSAXHandler:
             if not should_continue:
                 raise ParsingInterrupted
         if self.stack:
+            self.item = None
+            self.data = []
+        else:
             data = (None if not self.data
                     else self.cdata_separator.join(self.data))
             item = self.item
@@ -133,9 +136,6 @@ class _DictSAXHandler:
                 self.item = self.push_data(self.item, name, item)
             else:
                 self.item = self.push_data(self.item, name, data)
-        else:
-            self.item = None
-            self.data = []
         self.path.pop()
 
     def characters(self, data):
