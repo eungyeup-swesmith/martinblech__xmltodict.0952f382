@@ -175,10 +175,6 @@ class _DictSAXHandler:
             return False
         if isinstance(self.force_list, bool):
             return self.force_list
-        try:
-            return key in self.force_list
-        except TypeError:
-            return self.force_list(self.path[:-1], key, value)
 
 
 def parse(xml_input, encoding=None, expat=expat, process_namespaces=False,
