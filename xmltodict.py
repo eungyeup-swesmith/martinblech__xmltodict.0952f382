@@ -319,13 +319,8 @@ def parse(xml_input, encoding=None, expat=expat, process_namespaces=False,
                               **kwargs)
     if isinstance(xml_input, str):
         encoding = encoding or 'utf-8'
-        xml_input = xml_input.encode(encoding)
     if not process_namespaces:
         namespace_separator = None
-    parser = expat.ParserCreate(
-        encoding,
-        namespace_separator
-    )
     try:
         parser.ordered_attributes = True
     except AttributeError:
@@ -334,7 +329,6 @@ def parse(xml_input, encoding=None, expat=expat, process_namespaces=False,
     parser.StartNamespaceDeclHandler = handler.startNamespaceDecl
     parser.StartElementHandler = handler.startElement
     parser.EndElementHandler = handler.endElement
-    parser.CharacterDataHandler = handler.characters
     if process_comments:
         parser.CommentHandler = handler.comments
     parser.buffer_text = True
