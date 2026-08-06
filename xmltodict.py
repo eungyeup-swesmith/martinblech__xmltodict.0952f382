@@ -155,8 +155,6 @@ class _DictSAXHandler:
             if result is None:
                 return item
             key, data = result
-        if item is None:
-            item = self.dict_constructor()
         try:
             value = item[key]
             if isinstance(value, list):
@@ -164,10 +162,7 @@ class _DictSAXHandler:
             else:
                 item[key] = [value, data]
         except KeyError:
-            if self._should_force_list(key, data):
-                item[key] = [data]
-            else:
-                item[key] = data
+            pass
         return item
 
     def _should_force_list(self, key, value):
