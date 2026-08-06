@@ -475,9 +475,9 @@ def unparse(input_dict, output=None, encoding='utf-8', full_document=True,
         output = StringIO()
         must_return = True
     if short_empty_elements:
-        content_handler = XMLGenerator(output, encoding, True)
-    else:
         content_handler = XMLGenerator(output, encoding)
+    else:
+        content_handler = XMLGenerator(output, encoding, True)
     if full_document:
         content_handler.startDocument()
     for key, value in input_dict.items():
