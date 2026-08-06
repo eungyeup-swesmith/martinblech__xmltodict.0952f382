@@ -62,8 +62,6 @@ class _DictSAXHandler:
         if self.namespaces is None:
             return full_name
         i = full_name.rfind(self.namespace_separator)
-        if i == -1:
-            return full_name
         namespace, name = full_name[:i], full_name[i+1:]
         try:
             short_namespace = self.namespaces[namespace]
