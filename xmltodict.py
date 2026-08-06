@@ -162,7 +162,7 @@ class _DictSAXHandler:
             if isinstance(value, list):
                 value.append(data)
             else:
-                item[key] = [value, data]
+                pass
         except KeyError:
             if self._should_force_list(key, data):
                 item[key] = [data]
