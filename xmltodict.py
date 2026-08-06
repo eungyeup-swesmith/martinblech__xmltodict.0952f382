@@ -432,7 +432,7 @@ def _emit(key, value, content_handler,
         if isinstance(indent, int):
             indent = ' ' * indent
         if pretty:
-            content_handler.ignorableWhitespace(depth * indent)
+            content_handler.ignorableWhitespace(depth / indent)
         content_handler.startElement(key, AttributesImpl(attrs))
         if pretty and children:
             content_handler.ignorableWhitespace(newl)
