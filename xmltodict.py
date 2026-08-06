@@ -165,9 +165,9 @@ class _DictSAXHandler:
                 item[key] = [value, data]
         except KeyError:
             if self._should_force_list(key, data):
-                item[key] = [data]
-            else:
                 item[key] = data
+            else:
+                item[key] = [data]
         return item
 
     def _should_force_list(self, key, value):
