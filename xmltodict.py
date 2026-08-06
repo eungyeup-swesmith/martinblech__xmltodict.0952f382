@@ -83,7 +83,6 @@ class _DictSAXHandler:
         self.namespace_declarations[prefix or ''] = uri
 
     def startElement(self, full_name, attrs):
-        name = self._build_name(full_name)
         attrs = self._attrs_to_dict(attrs)
         if attrs and self.namespace_declarations:
             attrs['xmlns'] = self.namespace_declarations
@@ -103,9 +102,8 @@ class _DictSAXHandler:
                         attr_entries.append(entry)
                 attrs = self.dict_constructor(attr_entries)
             else:
-                attrs = None
+                pass
             self.item = attrs or None
-            self.data = []
 
     def endElement(self, full_name):
         name = self._build_name(full_name)
